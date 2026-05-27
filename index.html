@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Front-end Development Carousel</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* CAROUSEL */
+.carousel{
+    width:1000px;
+    height:300px;
+    overflow:hidden;
+    position:relative;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    height:100%;
+    animation:slide 15s infinite;
+}
+
+.slide{
+    width:1000px;
+    height:300px;
+    position:relative;
+    flex-shrink:0;
+    color:white;
+    overflow:hidden;
+}
+
+/* Overlay */
+.slide::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:1;
+}
+
+/* Content */
+.content{
+    position:absolute;
+    z-index:2;
+    top:50%;
+    left:60px;
+    transform:translateY(-50%);
+}
+
+.content h1{
+    font-size:48px;
+    margin-bottom:10px;
+}
+
+.content p{
+    font-size:22px;
+    opacity:0.95;
+}
+
+/* Slide Backgrounds */
+.slide1{
+    background:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop') center/cover;
+}
+
+.slide2{
+    background:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop') center/cover;
+}
+
+.slide3{
+    background:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop') center/cover;
+}
+
+/* Animation */
+@keyframes slide{
+    0%,25%{
+        transform:translateX(0);
+    }
+
+    33%,58%{
+        transform:translateX(-1000px);
+    }
+
+    66%,91%{
+        transform:translateX(-2000px);
+    }
+
+    100%{
+        transform:translateX(0);
+    }
+}
+
+/* Navigation Dots */
+.dots{
+    position:absolute;
+    bottom:15px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    z-index:3;
+}
+
+.dot{
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:white;
+    opacity:0.5;
+}
+
+.dot:nth-child(1){
+    animation:dot1 15s infinite;
+}
+
+.dot:nth-child(2){
+    animation:dot2 15s infinite;
+}
+
+.dot:nth-child(3){
+    animation:dot3 15s infinite;
+}
+
+@keyframes dot1{
+    0%,25%{opacity:1;}
+    33%,100%{opacity:0.5;}
+}
+
+@keyframes dot2{
+    0%,25%{opacity:0.5;}
+    33%,58%{opacity:1;}
+    66%,100%{opacity:0.5;}
+}
+
+@keyframes dot3{
+    0%,58%{opacity:0.5;}
+    66%,91%{opacity:1;}
+    100%{opacity:0.5;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="carousel">
+
+    <div class="slides">
+
+        <!-- Slide 1 -->
+        <div class="slide slide1">
+            <div class="content">
+                <h1>HTML5 Front-end</h1>
+                <p>พัฒนาโครงสร้างเว็บไซต์ยุคใหม่</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide slide2">
+            <div class="content">
+                <h1>CSS3 UI Design</h1>
+                <p>ออกแบบเว็บไซต์ให้สวย ทันสมัย Responsive</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide slide3">
+            <div class="content">
+                <h1>JavaScript Interactive</h1>
+                <p>สร้างเว็บแอปพลิเคชันแบบ Dynamic</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DOTS -->
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+</div>
+
+</body>
+</html>
